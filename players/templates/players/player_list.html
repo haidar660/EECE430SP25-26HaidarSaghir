@@ -1,0 +1,43 @@
+{% extends "players/base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Volleyball Player List</h2>
+    {% if players %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Date Joined</th>
+                <th>Salary ($)</th>
+                <th>Contact Person</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for player in players %}
+            <tr>
+                <td>{{ player.id }}</td>
+                <td><strong>{{ player.name }}</strong></td>
+                <td><span class="badge">{{ player.get_position_display }}</span></td>
+                <td>{{ player.date_joined }}</td>
+                <td>{{ player.salary }}</td>
+                <td>{{ player.contact_person }}</td>
+                <td>
+                    <div class="actions">
+                        <a href="{% url 'player_detail' player.pk %}" class="btn btn-info">View</a>
+                        <a href="{% url 'player_edit' player.pk %}" class="btn btn-warning">Edit</a>
+                        <a href="{% url 'player_delete' player.pk %}" class="btn btn-danger">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="alert">No players found. <a href="{% url 'player_add' %}">Add the first player!</a></div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volleyball Player List</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #f0f4f8; color: #333; }
+        header {
+            background: #1a3c6e;
+            color: white;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        header h1 { font-size: 1.5rem; }
+        nav a {
+            color: #aac4f0;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.95rem;
+        }
+        nav a:hover { color: white; }
+        .container { max-width: 1000px; margin: 32px auto; padding: 0 20px; }
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 24px;
+        }
+        h2 { margin-bottom: 20px; color: #1a3c6e; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid #e2e8f0; }
+        th { background: #1a3c6e; color: white; }
+        tr:hover td { background: #f7fafc; }
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary { background: #1a3c6e; color: white; }
+        .btn-primary:hover { background: #15336e; }
+        .btn-warning { background: #d97706; color: white; }
+        .btn-warning:hover { background: #b45309; }
+        .btn-danger { background: #dc2626; color: white; }
+        .btn-danger:hover { background: #b91c1c; }
+        .btn-secondary { background: #6b7280; color: white; }
+        .btn-secondary:hover { background: #4b5563; }
+        .btn-info { background: #0891b2; color: white; }
+        .btn-info:hover { background: #0e7490; }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; margin-bottom: 6px; font-weight: bold; color: #374151; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 1rem; }
+        input:focus, select:focus { outline: none; border-color: #1a3c6e; }
+        .actions { display: flex; gap: 8px; }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .detail-row { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; }
+        .detail-label { font-weight: bold; width: 150px; color: #374151; }
+        .alert { padding: 12px 16px; border-radius: 4px; margin-bottom: 16px; background: #fef9c3; border: 1px solid #fde68a; color: #92400e; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>&#127996; Volleyball Player Manager</h1>
+        <nav>
+            <a href="{% url 'player_list' %}">All Players</a>
+            <a href="{% url 'player_add' %}">+ Add Player</a>
+        </nav>
+    </header>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
